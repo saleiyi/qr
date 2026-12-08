@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useEffect } from 'react';
 import {
   createBrowserRouter,
   Navigate,
@@ -106,12 +107,17 @@ function InspectionRoute() {
   return <InspectionFormPage key={location.pathname + location.search} />;
 }
 
+function MarketingHome() {
+  useEffect(() => { window.location.assign('/'); }, []);
+  return <p>Carregando o Tagronda…</p>;
+}
+
 const router = createBrowserRouter(
   [
     {
       element: <WorkspaceLayout />,
       children: [
-        { path: '/', element: <LandingPage /> },
+        { path: '/', element: localDemo || demoRouter ? <LandingPage /> : <MarketingHome /> },
         { path: '/login', element: <LoginPage /> },
         { path: '/activate', element: <ActivatePage /> },
         { path: '/app', element: <DashboardPage /> },

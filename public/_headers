@@ -28,3 +28,6 @@ https://:project.pages.dev/*
 /activate
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
+
+/_workspace/*
+  X-Robots-Tag: noindex, nofollow
