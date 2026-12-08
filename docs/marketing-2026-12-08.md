@@ -76,3 +76,19 @@ For a deployed alias, set `MARKETING_ORIGIN`; set `MARKETING_PROXY` only if need
 by the local network. Deployment IDs and final production smoke results are recorded
 after publication. Sitemap publication is distinct from authenticated Search Console
 submission; no Search Console action or ranking result is claimed by this release.
+
+### Published result
+
+- Production origin: https://tagronda.com/.
+- Production deployment: `c6762ba4-e480-4de6-8b87-5e38d8e15162`.
+- Runtime source: `fdcacd27d08a8262ca29bf6b6c42ba4c3c09c126` plus the preserved
+  pre-existing working-copy account/billing code. No unrelated changes were staged.
+- Preview deployment: `3ffe30aa`, alias `pilot-staging.tagronda.pages.dev`.
+- All five focused checks passed on local Pages, preview and the production origin.
+  The final branded-title update separately passed the complete live HTML/metadata
+  check. Every public title includes the Tagronda suffix and stays within 60 characters.
+- Production home responds 200 with indexing allowed, API health is ready,
+  anonymous workspace access returns 401, and the published sitemap has 26 URLs.
+- Production D1/R2 bindings and all 13 existing environment variable names were
+  read back unchanged after publication. No database migration or real-data write
+  was performed for this marketing release.
