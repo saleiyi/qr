@@ -35,6 +35,7 @@ test('marketing has a real 404 while login, demo, equipment and private APIs rem
   request,
 }) => {
   expect((await request.get('/does-not-exist-marketing-test')).status()).toBe(404);
+  expect((await request.get('/precos')).status()).toBe(404);
   await page.goto('/login');
   await expect(page.getByRole('button', { name: 'Entrar', exact: true })).toBeVisible();
   await page.goto('/demo/app');

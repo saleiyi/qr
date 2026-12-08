@@ -268,7 +268,7 @@ await writeFile(
 );
 await writeFile(
   join(out, '_redirects'),
-  `/app /_workspace/ 200\n/app/* /_workspace/ 200\n/a/* /_workspace/ 200\n/login /_workspace/ 200\n/activate /_workspace/ 200\n/demo /_workspace/ 200\n/demo/* /_workspace/ 200\n/inspecao-de-extintores /sistema-de-gestao-de-extintores/ 301\n/inspecao-de-extintores/ /sistema-de-gestao-de-extintores/ 301\n/blog /guia/ 301\n/blog/ /guia/ 301\n/precos /#modelo 301\n/precos/ /#modelo 301\n`,
+  `/app /_workspace/ 200\n/app/* /_workspace/ 200\n/a/* /_workspace/ 200\n/login /_workspace/ 200\n/activate /_workspace/ 200\n/demo /_workspace/ 200\n/demo/* /_workspace/ 200\n/inspecao-de-extintores /sistema-de-gestao-de-extintores/ 301\n/inspecao-de-extintores/ /sistema-de-gestao-de-extintores/ 301\n/blog /guia/ 301\n/blog/ /guia/ 301\n`,
 );
 const models = join(out, 'modelos');
 await mkdir(models, { recursive: true });

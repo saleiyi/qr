@@ -3,7 +3,7 @@ export default defineConfig({
   testDir: './tests/marketing',
   workers: 1,
   fullyParallel: false,
-  timeout: 60000,
+  timeout: process.env.MARKETING_ORIGIN ? 240000 : 60000,
   expect: { timeout: 10000 },
   reporter: 'list',
   outputDir: '.superpowers/marketing-test-results',
