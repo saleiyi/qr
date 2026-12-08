@@ -16,6 +16,8 @@ test('all content is delivered in HTML with unique metadata, images, diagrams an
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
     expect(html).toContain(`href="https://tagronda.com${page.path}"`);
     const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+    expect(title).toMatch(/ \| Tagronda$/);
+    expect(title!.length).toBeLessThanOrEqual(60);
     expect(titles.has(title), page.path).toBe(false);
     titles.add(title);
     expect(html).toContain('application/ld+json');

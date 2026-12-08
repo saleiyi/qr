@@ -55,7 +55,10 @@ const indexPages: MarketingPage[] = [
     related: [],
   },
 ];
-export const pages = [...products, ...guides, ...glossary, ...indexPages];
+export const pages = [...products, ...guides, ...glossary, ...indexPages].map((page) => {
+  const branded = page.title.endsWith(' | Tagronda') ? page.title : `${page.title} | Tagronda`;
+  return {...page, title: branded.length <= 60 ? branded : `${page.h1.split(':')[0]} | Tagronda`};
+});
 const byPath = new Map(pages.map((p) => [p.path, p]));
 const link = (path: string, label?: string) =>
   `<a href="${e(path)}">${e(label ?? byPath.get(path)?.h1 ?? 'Ver guia')}</a>`;
